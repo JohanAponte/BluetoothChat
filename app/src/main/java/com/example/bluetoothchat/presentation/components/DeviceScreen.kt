@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight.Companion.Bold
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bluetoothchat.domain.chat.BluetoothDevice
+import com.example.bluetoothchat.domain.chat.BluetoothDeviceDomain
 import com.example.bluetoothchat.presentation.BluetoothUiState
 
 @Composable
@@ -24,6 +25,8 @@ fun DeviceScreen(
     state: BluetoothUiState,
     onStartScan: () -> Unit,
     onStopScan: () -> Unit,
+    onDeviceClick: (BluetoothDeviceDomain) -> Unit,
+    onStartServer: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -35,7 +38,7 @@ fun DeviceScreen(
         BluetoothDeviceList(
             state.pairedDevices,
             state.scannedDevices,
-            onClick = { /* TODO */ },
+            onClick = onDeviceClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
@@ -56,6 +59,12 @@ fun DeviceScreen(
                 onClick = onStopScan
             ) {
                 Text(text = "Stop Scan")
+            }
+
+            Button(
+                onClick = onStartServer
+            ) {
+                Text(text = "Start Server")
             }
         }
     }
